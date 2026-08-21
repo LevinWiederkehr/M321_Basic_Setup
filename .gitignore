@@ -1,0 +1,15 @@
+# Delphi
+client-delphi/build/
+*.dcu
+*.exe
+*.rsm
+*.res
+*.local
+*.identcache
+*.stat
+*.tvsconfig
+__history/
+__recovery/
+
+# Java
+*.class
