@@ -1,0 +1,96 @@
+openapi: 3.0.3
+info:
+  title: Hello-Service (M321 Basic Setup)
+  description: >-
+    Schnittstellenbeschreibung fuer den minimalen REST-Service aus dem
+    Hello-World-Setup (Modul M321, verteilte Systeme). Diese Beschreibung ist
+    die verbindliche Vertragsgrundlage fuer alle Consumer, z. B. den
+    Delphi-Client in client-delphi/HelloClient.dpr.
+  version: "1.0.0"
+servers:
+  - url: http://localhost:8080
+    description: Lokale Standardinstanz (siehe service-java/run.cmd)
+
+paths:
+  /hello:
+    get:
+      summary: Liefert eine Begruessung.
+      operationId: getHello
+      parameters:
+        - name: name
+          in: query
+          required: false
+          description: Name, der in der Begruessung verwendet wird.
+          schema:
+            type: string
+            default: World
+      responses:
+        "200":
+          description: Begruessung erfolgreich erstellt.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HelloResponse"
+              example:
+                message: "Hello, Levin!"
+                service: "hello-service-java"
+                timestamp: "2026-08-28T10:15:30+02:00"
+        "405":
+          description: Andere HTTP-Methode als GET wurde verwendet.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+              example:
+                error: "Nur GET wird unterstuetzt"
+
+  /health:
+    get:
+      summary: Liefert den Status des Service (Health-Check).
+      operationId: getHealth
+      responses:
+        "200":
+          description: Service ist betriebsbereit.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthResponse"
+              example:
+                status: "UP"
+                service: "hello-service-java"
+
+components:
+  schemas:
+    HelloResponse:
+      type: object
+      required: [message, service, timestamp]
+      properties:
+        message:
+          type: string
+          description: Begruessungstext, z. B. "Hello, World!".
+        service:
+          type: string
+          description: Name des antwortenden Service.
+        timestamp:
+          type: string
+          format: date-time
+          description: Zeitpunkt der Antwort im ISO-8601-Format mit Offset.
+
+    HealthResponse:
+      type: object
+      required: [status, service]
+      properties:
+        status:
+          type: string
+          enum: [UP]
+        service:
+          type: string
+          description: Name des antwortenden Service.
+
+    ErrorResponse:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: string
+          description: Fehlermeldung im Klartext.

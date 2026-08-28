@@ -6,6 +6,10 @@ program HelloClient;
   dessen HTTP-Adresse. Er ruft GET /hello auf, liest die JSON-Antwort und gibt
   sie auf der Konsole aus.
 
+  Schnittstellenbeschreibung (verbindlich): ../service-java/openapi.yaml
+  Bei Aenderungen am Response-Format (Felder, Typen, Endpoints) ist zuerst
+  die openapi.yaml anzupassen; dieser Client muss ihr folgen.
+
   Aufruf:  HelloClient.exe [Name] [BaseUrl]
   Beispiel: HelloClient.exe Levin http://localhost:8080 }
 
